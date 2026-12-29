@@ -80,26 +80,22 @@ import { cssColorToRgb } from "./cssColor";
 
     function addToVisited(slug, trackVisited) {
       if (!trackVisited) return;
-      
+
       var visited = getVisited(true);
       visited.add(slug);
       localStorage.setItem(localStorageKey, JSON.stringify(Array.from(visited)));
     }
 
     function isVisitedTrackingEnabled() {
-      var graph = document.querySelector(
-        ".graph-container, .global-graph-container"
-      );
+      var graph = document.querySelector(".graph-container, .global-graph-container");
 
       if (!graph) return false; // No graph available, so do not track visits.
 
-      var config = readGraphConfig(
-        JSON.parse(graph.dataset["cfg"] || "{}")
-      );
+      var config = readGraphConfig(JSON.parse(graph.dataset["cfg"] || "{}"));
 
       return config.trackVisited;
     }
-    
+
     // Resolves CSS color values containing calc()/var() that PixiJS cannot parse:
     // the browser's CSS engine evaluates the expression (see cssColor.ts).
     function resolveColor(value, fallback) {
