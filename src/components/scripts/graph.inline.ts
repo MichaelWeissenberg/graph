@@ -175,6 +175,7 @@ import { cssColorToRgb } from "./cssColor";
       var showTags = config.showTags;
       var focusOnHover = config.focusOnHover;
       var enableRadial = config.enableRadial;
+      var trackVisited = config.trackVisited;
 
       var data;
       try {
